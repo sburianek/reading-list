@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Reading List</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #FAFAF8;
+    color: #2C2C2C;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .header { text-align: center; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #E0DDD8; }
+  .header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 700; color: #1A1A1A; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .header .subtitle { font-size: 15px; color: #888; font-weight: 300; letter-spacing: 0.5px; }
+  .legend { display: flex; justify-content: center; gap: 24px; margin-top: 16px; font-size: 13px; color: #999; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .category { margin-bottom: 36px; }
+  .category-header { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--cat-color, #333); }
+  .category-emoji { font-size: 22px; line-height: 1; }
+  .category-title { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--cat-color, #333); letter-spacing: -0.3px; }
+  .book { padding: 8px 0 8px 16px; display: flex; align-items: baseline; gap: 8px; transition: background 0.15s; }
+  .book:hover { background: #F5F3EF; border-radius: 6px; }
+  .priority { font-size: 14px; flex-shrink: 0; }
+  .book-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 15px; color: #1A1A1A; }
+  .book-author { font-size: 14px; color: #777; font-weight: 300; }
+  .book-flag { font-size: 13px; flex-shrink: 0; }
+  .book-year { font-size: 12px; color: #AAA; font-weight: 300; flex-shrink: 0; }
+  .desc-section { margin-top: 64px; padding-top: 32px; border-top: 2px solid #E0DDD8; }
+  .desc-section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; color: #1A1A1A; text-align: center; margin-bottom: 8px; }
+  .desc-section-subtitle { font-size: 14px; color: #999; text-align: center; margin-bottom: 40px; }
+  .desc-card { padding: 20px 0; border-bottom: 1px solid #EEEAE5; }
+  .desc-card:last-child { border-bottom: none; }
+  .desc-card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 700; color: #1A1A1A; margin-bottom: 2px; }
+  .desc-card-meta { font-size: 13px; color: #999; margin-bottom: 10px; }
+  .desc-card-text { font-size: 14px; color: #555; line-height: 1.7; }
+  .desc-back { font-size: 12px; color: #BBB; text-decoration: none; margin-top: 8px; display: inline-block; }
+  .desc-back:hover { color: #777; }
+  .series-note { font-size: 13px; color: #999; font-style: italic; padding-left: 16px; margin-top: 4px; line-height: 1.5; }
+  .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0DDD8; font-size: 13px; color: #BBB; font-style: italic; }
+  @media print { body { max-width: 100%; padding: 20px; } .book:hover { background: none; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 My Reading List</h1>
+  <div class="subtitle">Books to Read & Own</div>
+  <div class="legend">
+    <span>⭐ Priority / Must-Read First</span>
+    <span>🇨🇿 Czech-language title</span>
+  </div>
+</div>
+
+
+<div class="category" style="--cat-color: #6B5B8A;">
+  <div class="category-header">
+    <span class="category-emoji">🏛️</span>
+    <span class="category-title">Philosophy & Stoicism</span>
+  </div>
+  <div class="book" id="list-meditations"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-meditations" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Meditations (Hovory k sobě)</a></span> <span class="book-author">— Marcus Aurelius</span> <span class="book-year">(c. 170 AD)</span></div>
+  <div class="book" id="list-mans-search"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-mans-search" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Man's Search for Meaning</a> (A přesto říci životu ano)</span> <span class="book-author">— Viktor E. Frankl</span> <span class="book-year">(1946)</span></div>
+  <div class="book" id="list-letters-stoic"><span class="book-title"><a href="#desc-letters-stoic" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Letters from a Stoic</a></span> <span class="book-author">— Seneca</span> <span class="book-year">(c. 65 AD)</span></div>
+  <div class="book" id="list-obstacle-way"><span class="book-title"><a href="#desc-obstacle-way" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Obstacle Is the Way</a></span> <span class="book-author">— Ryan Holiday</span> <span class="book-year">(2014)</span></div>
+  <div class="book" id="list-republic"><span class="book-title"><a href="#desc-republic" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Republic (Ústava)</a></span> <span class="book-author">— Plato</span> <span class="book-year">(c. 380 BC)</span></div>
+  <div class="book" id="list-ego-enemy"><span class="book-title"><a href="#desc-ego-enemy" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Ego Is the Enemy</a></span> <span class="book-author">— Ryan Holiday</span> <span class="book-year">(2016)</span></div>
+  <div class="book" id="list-power-now"><span class="book-title"><a href="#desc-power-now" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Power of Now</a> (Moc přítomného okamžiku)</span> <span class="book-author">— Eckhart Tolle</span> <span class="book-year">(1997)</span></div>
+  <div class="book" id="list-four-agreements"><span class="book-title"><a href="#desc-four-agreements" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Four Agreements</a></span> <span class="book-author">— Don Miguel Ruiz</span> <span class="book-year">(1997)</span></div>
+</div>
+
+<!-- 2. Personal Development & Mindset -->
+
+<div class="category" style="--cat-color: #2E7D6F;">
+  <div class="category-header">
+    <span class="category-emoji">🧠</span>
+    <span class="category-title">Personal Development & Mindset</span>
+  </div>
+  <div class="book" id="list-atomic-habits"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-atomic-habits" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Atomic Habits (Atomové návyky)</a></span> <span class="book-author">— James Clear</span> <span class="book-year">(2018)</span></div>
+  <div class="book" id="list-48-laws"><span class="book-title"><a href="#desc-48-laws" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">48 Laws of Power</a> (48 zákonů moci)</span> <span class="book-author">— Robert Greene</span> <span class="book-year">(1998)</span></div>
+  <div class="book" id="list-art-war"><span class="book-title"><a href="#desc-art-war" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Art of War (Umění války)</a></span> <span class="book-author">— Sun Tzu</span> <span class="book-year">(c. 5th c. BC)</span></div>
+  <div class="book" id="list-mental-models"><span class="book-title"><a href="#desc-mental-models" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Great Mental Models</a></span> <span class="book-author">— Shane Parrish</span> <span class="book-year">(2019)</span></div>
+  <div class="book" id="list-skin-game"><span class="book-title"><a href="#desc-skin-game" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Skin in the Game</a></span> <span class="book-author">— Nassim Nicholas Taleb</span> <span class="book-year">(2018)</span></div>
+  <div class="book" id="list-mindset"><span class="book-title"><a href="#desc-mindset" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Mindset (Nastavení mysli)</a></span> <span class="book-author">— Carol S. Dweck</span> <span class="book-year">(2006)</span></div>
+  <div class="book" id="list-range"><span class="book-title"><a href="#desc-range" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Range</span></a> <span class="book-author">— David Epstein</span> <span class="book-year">(2019)</span></div>
+  <div class="book" id="list-12-rules"><span class="book-title"><a href="#desc-12-rules" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">12 Rules for Life</a> (12 pravidel pro život)</span> <span class="book-author">— Jordan B. Peterson</span> <span class="book-year">(2018)</span></div>
+  <div class="book" id="list-one-thing"><span class="book-title"><a href="#desc-one-thing" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The One Thing</a></span> <span class="book-author">— Gary Keller</span> <span class="book-year">(2013)</span></div>
+  <div class="book" id="list-magic-thinking"><span class="book-title"><a href="#desc-magic-thinking" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Magic of Thinking Big</a></span> <span class="book-author">— David J. Schwartz</span> <span class="book-year">(1959)</span></div>
+  <div class="book" id="list-show-work"><span class="book-title"><a href="#desc-show-work" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Show Your Work!</a></span> <span class="book-author">— Austin Kleon</span> <span class="book-year">(2014)</span></div>
+</div>
+
+<!-- 3. Business & Entrepreneurship -->
+
+<div class="category" style="--cat-color: #8E44AD;">
+  <div class="category-header">
+    <span class="category-emoji">🔬</span>
+    <span class="category-title">Science & Psychology</span>
+  </div>
+  <div class="book" id="list-thinking-fast"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-thinking-fast" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Thinking, Fast and Slow</a> (Myšlení, rychlé a pomalé)</span> <span class="book-author">— Daniel Kahneman</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-win-friends"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-win-friends" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">How to Win Friends and Influence People</a> (Jak získávat přátele a působit na lidi)</span> <span class="book-author">— Dale Carnegie</span> <span class="book-year">(1936)</span></div>
+  <div class="book" id="list-svet-dopaminu"><span class="book-title"><a href="#desc-svet-dopaminu" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Svět levného dopaminu</a></span> <span class="book-author">— Kryštof Jarmar & Vojta Hlaváček (Brain We Are)</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2024)</span></div>
+  <div class="book" id="list-why-sleep"><span class="book-title"><a href="#desc-why-sleep" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Why We Sleep</a> (Proč spíme)</span> <span class="book-author">— Matthew Walker</span> <span class="book-year">(2017)</span></div>
+  <div class="book" id="list-predictably"><span class="book-title"><a href="#desc-predictably" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Predictably Irrational</a></span> <span class="book-author">— Dan Ariely</span> <span class="book-year">(2008)</span></div>
+  <div class="book" id="list-superintelligence"><span class="book-title"><a href="#desc-superintelligence" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Superintelligence</span></a> <span class="book-author">— Nick Bostrom</span> <span class="book-year">(2014)</span></div>
+</div>
+
+<!-- 8. Religion & Sacred Texts -->
+
+<div class="category" style="--cat-color: #C0392B;">
+  <div class="category-header">
+    <span class="category-emoji">💼</span>
+    <span class="category-title">Business & Entrepreneurship</span>
+  </div>
+  <div class="book" id="list-100m-offers"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-100m-offers" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">$100M Offers</span> <span class="book-author">— Alex Hormozi</span></a> <span class="book-year">(2021)</span></div>
+  <div class="book" id="list-lean-startup"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-lean-startup" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Lean Startup</a></span> <span class="book-author">— Eric Ries</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-good-great"><span class="book-title"><a href="#desc-good-great" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Good to Great</a> (Jak se z dobré firmy stane skvělá)</span> <span class="book-author">— Jim Collins</span> <span class="book-year">(2001)</span></div>
+  <div class="book" id="list-the-goal"><span class="book-title"><a href="#desc-the-goal" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Goal (Cíl)</a></span> <span class="book-author">— Eliyahu M. Goldratt</span> <span class="book-year">(1984)</span></div>
+  <div class="book" id="list-steve-jobs"><span class="book-title"><a href="#desc-steve-jobs" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Steve Jobs</span></a> <span class="book-author">— Walter Isaacson</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-shoe-dog"><span class="book-title"><a href="#desc-shoe-dog" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Shoe Dog</span></a> <span class="book-author">— Phil Knight</span> <span class="book-year">(2016)</span></div>
+  <div class="book" id="list-innovators-dilemma"><span class="book-title"><a href="#desc-innovators-dilemma" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Innovator's Dilemma</a></span> <span class="book-author">— Clayton Christensen</span> <span class="book-year">(1997)</span></div>
+  <div class="book" id="list-100m-leads"><span class="book-title"><a href="#desc-100m-leads" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">$100M Leads</a></span> <span class="book-author">— Alex Hormozi</span> <span class="book-year">(2023)</span></div>
+  <div class="book" id="list-millionaire-fastlane"><span class="book-title"><a href="#desc-millionaire-fastlane" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Millionaire Fastlane</a></span> <span class="book-author">— MJ DeMarco</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-built-sell"><span class="book-title"><a href="#desc-built-sell" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Built to Sell</a></span> <span class="book-author">— John Warrillow</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-rich-dad"><span class="book-title"><a href="#desc-rich-dad" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Rich Dad Poor Dad</a> (Bohatý táta, chudý táta)</span> <span class="book-author">— Robert Kiyosaki</span> <span class="book-year">(1997)</span></div>
+  <div class="book" id="list-teach-rich"><span class="book-title"><a href="#desc-teach-rich" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">I Will Teach You To Be Rich</a></span> <span class="book-author">— Ramit Sethi</span> <span class="book-year">(2009)</span></div>
+  <div class="book" id="list-how-get-rich"><span class="book-title"><a href="#desc-how-get-rich" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">How to Get Rich</span></a> <span class="book-author">— Felix Dennis</span> <span class="book-year">(2006)</span></div>
+  <div class="book" id="list-mean-business"><span class="book-title"><a href="#desc-mean-business" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Mean Business</span></a> <span class="book-author">— Albert J. Dunlap & Bob Andelman</span> <span class="book-year">(1996)</span></div>
+</div>
+
+<!-- 4. Marketing & Sales -->
+
+<div class="category" style="--cat-color: #E67E22;">
+  <div class="category-header">
+    <span class="category-emoji">📢</span>
+    <span class="category-title">Marketing & Sales</span>
+  </div>
+  <div class="book" id="list-influence"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-influence" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Influence (Zbraně vlivu)</a></span> <span class="book-author">— Robert B. Cialdini</span> <span class="book-year">(1984)</span></div>
+  <div class="book" id="list-ogilvy"><span class="book-title"><a href="#desc-ogilvy" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Ogilvy on Advertising</a></span> <span class="book-author">— David Ogilvy</span> <span class="book-year">(1983)</span></div>
+  <div class="book" id="list-dotcom"><span class="book-title"><a href="#desc-dotcom" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Dotcom Secrets</a></span> <span class="book-author">— Russell Brunson</span> <span class="book-year">(2015)</span></div>
+  <div class="book" id="list-traction"><span class="book-title"><a href="#desc-traction" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Traction</span></a> <span class="book-author">— Gino Wickman</span> <span class="book-year">(2014)</span></div>
+  <div class="book" id="list-traffic"><span class="book-title"><a href="#desc-traffic" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Traffic Secrets</a></span> <span class="book-author">— Russell Brunson</span> <span class="book-year">(2020)</span></div>
+</div>
+
+<!-- 5. Economics & Political Economy -->
+
+<div class="category" style="--cat-color: #27763D;">
+  <div class="category-header">
+    <span class="category-emoji">💰</span>
+    <span class="category-title">Finance & Money</span>
+  </div>
+  <div class="book" id="list-antifragile"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-antifragile" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Antifragile</span></a> <span class="book-author">— Nassim Nicholas Taleb</span> <span class="book-year">(2012)</span></div>
+  <div class="book" id="list-naval"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-naval" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Almanack of Naval Ravikant</a></span> <span class="book-author">— Eric Jorgenson</span> <span class="book-year">(2020)</span></div>
+  <div class="book" id="list-psych-money"><span class="book-title"><a href="#desc-psych-money" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Psychology of Money</a> (Psychologie peněz)</span> <span class="book-author">— Morgan Housel</span> <span class="book-year">(2020)</span></div>
+  <div class="book" id="list-most-important"><span class="book-title"><a href="#desc-most-important" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Most Important Thing</a></span> <span class="book-author">— Howard Marks</span> <span class="book-year">(2011)</span></div>
+  <div class="book" id="list-fooled-random"><span class="book-title"><a href="#desc-fooled-random" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Fooled by Randomness</a></span> <span class="book-author">— Nassim Nicholas Taleb</span> <span class="book-year">(2001)</span></div>
+  <div class="book" id="list-tax-free"><span class="book-title"><a href="#desc-tax-free" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Tax-Free Wealth</a></span> <span class="book-author">— Tom Wheelwright</span> <span class="book-year">(2012)</span></div>
+  <div class="book" id="list-cashflow"><span class="book-title"><a href="#desc-cashflow" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">What Every Real Estate Investor Needs to Know About Cash Flow</a></span> <span class="book-author">— Frank Gallinelli</span> <span class="book-year">(2004)</span></div>
+</div>
+
+<!-- 7. Science & Psychology -->
+
+<div class="category" style="--cat-color: #2980B9;">
+  <div class="category-header">
+    <span class="category-emoji">📊</span>
+    <span class="category-title">Economics & Political Economy</span>
+  </div>
+  <div class="book" id="list-why-nations"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-why-nations" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Why Nations Fail</a> (Proč státy selhávají)</span> <span class="book-author">— Daron Acemoglu & James A. Robinson</span> <span class="book-year">(2012)</span></div>
+  <div class="book" id="list-road-serfdom"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-road-serfdom" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Road to Serfdom</a> (Cesta do otroctví)</span> <span class="book-author">— Friedrich Hayek</span> <span class="book-year">(1944)</span></div>
+  <div class="book" id="list-ekonomie-zla"><span class="book-title"><a href="#desc-ekonomie-zla" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Economics of Good and Evil</a> (Ekonomie dobra a zla)</span> <span class="book-author">— Tomáš Sedláček</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2009)</span></div>
+  <div class="book" id="list-capitalism-freedom"><span class="book-title"><a href="#desc-capitalism-freedom" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Capitalism and Freedom</a></span> <span class="book-author">— Milton Friedman</span> <span class="book-year">(1962)</span></div>
+  <div class="book" id="list-our-dollar"><span class="book-title"><a href="#desc-our-dollar" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Our Dollar, Your Problem</a></span> <span class="book-author">— Kenneth Rogoff</span> <span class="book-year">(2025)</span></div>
+  <div class="book" id="list-kapital"><span class="book-title"><a href="#desc-kapital" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Capital: A Critique</a> of Political Economy (Kapitál)</span> <span class="book-author">— Karl Marx</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1867)</span></div>
+  <div class="book" id="list-econ-one-lesson"><span class="book-title"><a href="#desc-econ-one-lesson" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Economics in One Lesson</a></span> <span class="book-author">— Henry Hazlitt</span> <span class="book-year">(1946)</span></div>
+  <div class="book" id="list-doughnut"><span class="book-title"><a href="#desc-doughnut" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Doughnut Economics</a></span> <span class="book-author">— Kate Raworth</span> <span class="book-year">(2017)</span></div>
+  <div class="book" id="list-road-freedom"><span class="book-title"><a href="#desc-road-freedom" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Road to Freedom</span></a> <span class="book-author">— Joseph E. Stiglitz</span> <span class="book-year">(2024)</span></div>
+  <div class="book" id="list-deficit-myth"><span class="book-title"><a href="#desc-deficit-myth" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Deficit Myth</a></span> <span class="book-author">— Stephanie Kelton</span> <span class="book-year">(2020)</span></div>
+  <div class="book" id="list-winners-losers"><span class="book-title"><a href="#desc-winners-losers" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Winners, Losers & Microsoft</a></span> <span class="book-author">— Liebowitz & Margolis</span></div>
+</div>
+
+<!-- 6. Finance & Money -->
+
+<div class="category" style="--cat-color: #6C3483;">
+  <div class="category-header">
+    <span class="category-emoji">📜</span>
+    <span class="category-title">History & Society</span>
+  </div>
+  <div class="book" id="list-guns-august"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-guns-august" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Guns of August</a></span> <span class="book-author">— Barbara Tuchman</span> <span class="book-year">(1962)</span></div>
+  <div class="book" id="list-atomic-bomb"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-atomic-bomb" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Making of the Atomic Bomb</a></span> <span class="book-author">— Richard Rhodes</span> <span class="book-year">(1986)</span></div>
+  <div class="book" id="list-world-order"><span class="book-title"><a href="#desc-world-order" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">World Order (Světový řád)</a></span> <span class="book-author">— Henry Kissinger</span> <span class="book-year">(2014)</span></div>
+  <div class="book" id="list-darkness-noon"><span class="book-title"><a href="#desc-darkness-noon" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Darkness at Noon</a></span> <span class="book-author">— Arthur Koestler</span> <span class="book-year">(1940)</span></div>
+  <div class="book" id="list-scientific-rev"><span class="book-title"><a href="#desc-scientific-rev" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Structure of Scientific Revolutions</a></span> <span class="book-author">— Thomas S. Kuhn</span> <span class="book-year">(1962)</span></div>
+  <div class="book" id="list-double-helix"><span class="book-title"><a href="#desc-double-helix" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Double Helix</a></span> <span class="book-author">— James D. Watson</span> <span class="book-year">(1968)</span></div>
+  <div class="book" id="list-history-20th"><span class="book-title"><a href="#desc-history-20th" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">A History of the 20th Century</a></span> <span class="book-author">— Paul Johnson</span> <span class="book-year">(1983)</span></div>
+  <div class="book" id="list-communist-manifesto"><span class="book-title"><a href="#desc-communist-manifesto" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Communist Manifesto</a> (Komunistický manifest)</span> <span class="book-author">— Karl Marx & Friedrich Engels</span> <span class="book-year">(1848)</span></div>
+  <div class="book" id="list-mein-kampf"><span class="book-title"><a href="#desc-mein-kampf" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Mein Kampf</span></a> <span class="book-author">— Adolf Hitler</span> <span class="book-year">(1925)</span></div>
+  <div class="book" id="list-industrial-society"><span class="book-title"><a href="#desc-industrial-society" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Industrial Society and Its Future</a></span> <span class="book-author">— Theodore Kaczynski</span> <span class="book-year">(1995)</span></div>
+  <div class="book" id="list-social-preconditions"><span class="book-title"><a href="#desc-social-preconditions" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Social Preconditions of National Revival</a> in Europe (Sociální předpoklady národního obrození v Evropě)</span> <span class="book-author">— Miroslav Hroch</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1968)</span></div>
+  <div class="book" id="list-fakta-lzi"><span class="book-title"><a href="#desc-fakta-lzi" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Facts and Lies about Communism</a> (Fakta a lži o komunismu)</span> <span class="book-author">— Ladislav Kudrna (ed.)</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2021)</span></div>
+</div>
+
+<!-- 10. Czech Politics & Corruption -->
+
+<div class="category" style="--cat-color: #1A5276;">
+  <div class="category-header">
+    <span class="category-emoji">⚖️</span>
+    <span class="category-title">Czech Politics & Corruption</span>
+  </div>
+  <div class="book" id="list-orlik"><span class="book-title"><a href="#desc-orlik" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Orlík: From the Barrel</a> to Justice (Orlík: Od sudu k justici)</span> <span class="book-author">— Jan Štoček & Lucie Bechyňková</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2023)</span></div>
+  <div class="book" id="list-cesky-pripad"><span class="book-title"><a href="#desc-cesky-pripad" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Czech Case: How Billions</a> Disappear (Český případ: Jak mizí miliardy a proč stát nefunguje)</span> <span class="book-author">— David Ondráčka</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2023)</span></div>
+</div>
+
+<!-- 11. Reference Series -->
+
+<div class="category" style="--cat-color: #8B6914;">
+  <div class="category-header">
+    <span class="category-emoji">🕊️</span>
+    <span class="category-title">Religion & Sacred Texts</span>
+  </div>
+  <div class="book" id="list-bible"><span class="book-title"><a href="#desc-bible" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Bible</span></a> <span class="book-author"></span></div>
+  <div class="book" id="list-quran"><span class="book-title"><a href="#desc-quran" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Quran (Korán)</a></span> <span class="book-author"></span></div>
+</div>
+
+<!-- 9. History & Society -->
+
+<div class="category" style="--cat-color: #D4A017;">
+  <div class="category-header">
+    <span class="category-emoji">📖</span>
+    <span class="category-title">Reference Series</span>
+  </div>
+  <div class="book" id="list-velke-ideje"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-velke-ideje" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Velké ideje jednoduše vysvětlené</a></span> <span class="book-author">— DK (series)</span> <span class="book-flag">🇨🇿</span></div>
+  <div class="series-note">Includes: Kniha filozofie, Kniha psychologie, Kniha ekonomie, Kniha sociologie, Kniha vědy, Kniha politiky, Kniha náboženství, Kniha umění, and more</div>
+</div>
+
+<!-- 12. Fiction & Fantasy -->
+
+<div class="category" style="--cat-color: #B44D2D;">
+  <div class="category-header">
+    <span class="category-emoji">⚔️</span>
+    <span class="category-title">Fiction & Fantasy</span>
+  </div>
+  <div class="book" id="list-lotr"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-lotr" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Lord of the Rings (Pán prstenů)</a></span> <span class="book-author">— J.R.R. Tolkien (trilogy)</span> <span class="book-year">(1954–55)</span></div>
+  <div class="book" id="list-dune"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-dune" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Dune (Duna)</a></span> <span class="book-author">— Frank Herbert</span> <span class="book-year">(1965)</span></div>
+  <div class="book" id="list-asoiaf"><span class="book-title"><a href="#desc-asoiaf" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">A Song of Ice and Fire</a> (Píseň ledu a ohně)</span> <span class="book-author">— George R. R. Martin (series)</span> <span class="book-year">(1996–)</span></div>
+  <div class="book" id="list-witcher"><span class="book-title"><a href="#desc-witcher" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Witcher Saga (Zaklínač)</a></span> <span class="book-author">— Andrzej Sapkowski (series)</span> <span class="book-year">(1993–2013)</span></div>
+  <div class="book" id="list-hobbit"><span class="book-title"><a href="#desc-hobbit" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Hobbit (Hobit)</a></span> <span class="book-author">— J.R.R. Tolkien</span> <span class="book-year">(1937)</span></div>
+  <div class="book" id="list-gilgamesh"><span class="book-title"><a href="#desc-gilgamesh" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Epic of Gilgamesh</a> (Epos o Gilgamešovi)</span> <span class="book-author">— ancient Mesopotamia</span> <span class="book-year">(c. 2100 BC)</span></div>
+  <div class="book" id="list-name-wind"><span class="book-title"><a href="#desc-name-wind" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Name of the Wind</a></span> <span class="book-author">— Patrick Rothfuss (The Kingkiller Chronicle)</span> <span class="book-year">(2007)</span></div>
+  <div class="book" id="list-enders-game"><span class="book-title"><a href="#desc-enders-game" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Ender's Game</a> (Enderova hra)</span> <span class="book-author">— Orson Scott Card</span> <span class="book-year">(1985)</span></div>
+  <div class="book" id="list-exarie"><span class="book-title"><a href="#desc-exarie" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Exarie</span></a> <span class="book-author">— Radek Starý / Sterakdary (trilogy)</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(2026)</span></div>
+  <div class="book" id="list-metro"><span class="book-title"><a href="#desc-metro" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Metro 2033</span></a> <span class="book-author">— Dmitry Glukhovsky</span> <span class="book-year">(2005)</span></div>
+</div>
+
+<!-- 13. Literary Classics & Dystopia -->
+
+<div class="category" style="--cat-color: #4A6741;">
+  <div class="category-header">
+    <span class="category-emoji">📕</span>
+    <span class="category-title">Literary Classics & Dystopia</span>
+  </div>
+  <div class="book" id="list-1984"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-1984" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">1984</span> <span class="book-author">— George Orwell</span></a> <span class="book-year">(1949)</span></div>
+  <div class="book" id="list-crime-punishment"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-crime-punishment" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Crime and Punishment (Zločin a trest)</a></span> <span class="book-author">— Fyodor Dostoevsky</span> <span class="book-year">(1866)</span></div>
+  <div class="book" id="list-brave-new-world"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-brave-new-world" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Brave New World (Konec civilizace)</a></span> <span class="book-author">— Aldous Huxley</span> <span class="book-year">(1932)</span></div>
+  <div class="book" id="list-all-quiet"><span class="priority">⭐</span> <span class="book-title"><a href="#desc-all-quiet" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">All Quiet on the Western Front (Na západní frontě klid)</a></span> <span class="book-author">— Erich Maria Remarque</span> <span class="book-year">(1929)</span></div>
+  <div class="book" id="list-brothers-k"><span class="book-title"><a href="#desc-brothers-k" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Brothers Karamazov</a> (Bratři Karamazovi)</span> <span class="book-author">— Fyodor Dostoevsky</span> <span class="book-year">(1880)</span></div>
+  <div class="book" id="list-master-margarita"><span class="book-title"><a href="#desc-master-margarita" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Master and Margarita</a> (Mistr a Markétka)</span> <span class="book-author">— Mikhail Bulgakov</span> <span class="book-year">(1967)</span></div>
+  <div class="book" id="list-animal-farm"><span class="book-title"><a href="#desc-animal-farm" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Animal Farm (Farma zvířat)</a></span> <span class="book-author">— George Orwell</span> <span class="book-year">(1945)</span></div>
+  <div class="book" id="list-100-solitude"><span class="book-title"><a href="#desc-100-solitude" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">One Hundred Years of Solitude</a> (Sto roků samoty)</span> <span class="book-author">— Gabriel García Márquez</span> <span class="book-year">(1967)</span></div>
+  <div class="book" id="list-stranger"><span class="book-title"><a href="#desc-stranger" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Stranger (Cizinec)</a></span> <span class="book-author">— Albert Camus</span> <span class="book-year">(1942)</span></div>
+  <div class="book" id="list-fahrenheit"><span class="book-title"><a href="#desc-fahrenheit" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Fahrenheit 451</a> (451 stupňů Fahrenheita)</span> <span class="book-author">— Ray Bradbury</span> <span class="book-year">(1953)</span></div>
+  <div class="book" id="list-svejk"><span class="book-title"><a href="#desc-svejk" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Good Soldier Švejk</a> (Osudy dobrého vojáka Švejka)</span> <span class="book-author">— Jaroslav Hašek</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1923)</span></div>
+  <div class="book" id="list-catch22"><span class="book-title"><a href="#desc-catch22" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Catch-22 (Hlava XXII)</a></span> <span class="book-author">— Joseph Heller</span> <span class="book-year">(1961)</span></div>
+  <div class="book" id="list-old-man-sea"><span class="book-title"><a href="#desc-old-man-sea" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Old Man and the Sea</a> (Stařec a moře)</span> <span class="book-author">— Ernest Hemingway</span> <span class="book-year">(1952)</span></div>
+  <div class="book" id="list-heart-darkness"><span class="book-title"><a href="#desc-heart-darkness" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Heart of Darkness</a> (Srdce temnoty)</span> <span class="book-author">— Joseph Conrad</span> <span class="book-year">(1899)</span></div>
+  <div class="book" id="list-slaughterhouse"><span class="book-title"><a href="#desc-slaughterhouse" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Slaughterhouse-Five</a> (Jatka č. 5)</span> <span class="book-author">— Kurt Vonnegut</span> <span class="book-year">(1969)</span></div>
+  <div class="book" id="list-lord-flies"><span class="book-title"><a href="#desc-lord-flies" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">Lord of the Flies</a> (Pán much)</span> <span class="book-author">— William Golding</span> <span class="book-year">(1954)</span></div>
+  <div class="book" id="list-gatsby"><span class="book-title"><a href="#desc-gatsby" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Great Gatsby</a> (Velký Gatsby)</span> <span class="book-author">— F. Scott Fitzgerald</span> <span class="book-year">(1925)</span></div>
+  <div class="book" id="list-kafka"><span class="book-title"><a href="#desc-kafka" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Trial / The Metamorphosis</a> (Proces / Proměna)</span> <span class="book-author">— Franz Kafka</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1915/1925)</span></div>
+  <div class="book" id="list-rur"><span class="book-title"><a href="#desc-rur" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">R.U.R. (Rossum</a>'s Universal Robots)</span> <span class="book-author">— Karel Čapek</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1920)</span></div>
+  <div class="book" id="list-war-newts"><span class="book-title"><a href="#desc-war-newts" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">War with the Newts</a> (Válka s mloky)</span> <span class="book-author">— Karel Čapek</span> <span class="book-flag">🇨🇿</span> <span class="book-year">(1936)</span></div>
+  <div class="book" id="list-farewell-arms"><span class="book-title"><a href="#desc-farewell-arms" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">A Farewell to Arms</a> (Sbohem, armádo)</span> <span class="book-author">— Ernest Hemingway</span> <span class="book-year">(1929)</span></div>
+  <div class="book" id="list-on-road"><span class="book-title"><a href="#desc-on-road" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">On the Road (Na cestě)</a></span> <span class="book-author">— Jack Kerouac</span> <span class="book-year">(1957)</span></div>
+  <div class="book" id="list-night-lisbon"><span class="book-title"><a href="#desc-night-lisbon" style="color:inherit;text-decoration:none;border-bottom:1px dotted #ccc;">The Night in Lisbon</a> (Noc v Lisabonu)</span> <span class="book-author">— Erich Maria Remarque</span> <span class="book-year">(1962)</span></div>
+</div>
+
+
+<div class="desc-section">
+  <div class="desc-section-title">📋 Book Descriptions</div>
+  <div class="desc-section-subtitle">Click any title to return to the main list</div>
+
+  <div style="margin-top:32px;margin-bottom:16px;font-family:Playfair Display,Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;">⭐ Priority / Must-Read First</div>
+
+  <div class="desc-card" id="desc-100m-offers">
+    <div class="desc-card-title"><a href="#list-100m-offers" style="color:inherit;text-decoration:none;">$100M Offers</a></div>
+    <div class="desc-card-meta">Alex Hormozi · 2021</div>
+    <div class="desc-card-text">How to create offers so good that people feel stupid saying no. Hormozi breaks down pricing, value stacking, guarantees, and scarcity into a repeatable framework. Written from experience — he built and sold multiple companies. Blunt, no-fluff, and immediately applicable to any business.</div>
+    <a href="#list-100m-offers" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-1984">
+    <div class="desc-card-title"><a href="#list-1984" style="color:inherit;text-decoration:none;">1984</a></div>
+    <div class="desc-card-meta">George Orwell · 1949</div>
+    <div class="desc-card-text">The definitive dystopia. Winston Smith lives under the surveillance of Big Brother in a totalitarian state where truth is manufactured, history is rewritten, and independent thought is a crime. Terms Orwell coined — Big Brother, doublethink, thoughtcrime, Newspeak — are now part of everyday language.</div>
+    <a href="#list-1984" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-all-quiet">
+    <div class="desc-card-title"><a href="#list-all-quiet" style="color:inherit;text-decoration:none;">All Quiet on the Western Front</a></div>
+    <div class="desc-card-meta">Erich Maria Remarque · 1929</div>
+    <div class="desc-card-text">A young German soldier narrates the horror of WWI trench warfare — the mud, the gas, the death of friends, and the impossibility of returning to normal life. Remarque wrote from experience. The Nazis burned this book publicly in 1933. Still the most powerful anti-war novel ever written.</div>
+    <a href="#list-all-quiet" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-naval">
+    <div class="desc-card-title"><a href="#list-naval" style="color:inherit;text-decoration:none;">The Almanack of Naval Ravikant</a></div>
+    <div class="desc-card-meta">Eric Jorgenson · 2020</div>
+    <div class="desc-card-text">A curated collection of Naval Ravikant's wisdom on wealth and happiness, drawn from podcasts, tweets, and interviews. Naval distills complex ideas into razor-sharp aphorisms: 'Earn with your mind, not your time.' Free to read online and surprisingly deep for its brevity.</div>
+    <a href="#list-naval" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-antifragile">
+    <div class="desc-card-title"><a href="#list-antifragile" style="color:inherit;text-decoration:none;">Antifragile</a></div>
+    <div class="desc-card-meta">Nassim Nicholas Taleb · 2012</div>
+    <div class="desc-card-text">Some things break under stress (fragile), some resist it (robust), and some actually get stronger from it (antifragile). Taleb argues that the best systems — biological, financial, personal — thrive on disorder. Practical implications: embrace small failures, avoid overoptimization, and build optionality into everything.</div>
+    <a href="#list-antifragile" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-atomic-habits">
+    <div class="desc-card-title"><a href="#list-atomic-habits" style="color:inherit;text-decoration:none;">Atomic Habits</a></div>
+    <div class="desc-card-meta">James Clear · 2018</div>
+    <div class="desc-card-text">A practical system for building good habits and breaking bad ones. Clear's framework — cue, craving, response, reward — is simple but backed by behavioral science. The core insight: forget goals, focus on systems. Tiny 1% improvements compound into massive change. One of the most actionable self-improvement books ever written.</div>
+    <a href="#list-atomic-habits" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-brave-new-world">
+    <div class="desc-card-title"><a href="#list-brave-new-world" style="color:inherit;text-decoration:none;">Brave New World</a></div>
+    <div class="desc-card-meta">Aldous Huxley · 1932</div>
+    <div class="desc-card-text">Where Orwell feared control through pain, Huxley feared control through pleasure. Humans are genetically engineered, conditioned from birth, and kept docile with a drug called soma. No war, no poverty, no sadness — and no freedom, art, or genuine emotion. Predicted consumerism and entertainment culture with eerie accuracy.</div>
+    <a href="#list-brave-new-world" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-crime-punishment">
+    <div class="desc-card-title"><a href="#list-crime-punishment" style="color:inherit;text-decoration:none;">Crime and Punishment</a></div>
+    <div class="desc-card-meta">Fyodor Dostoevsky · 1866</div>
+    <div class="desc-card-text">A destitute student murders a pawnbroker, convinced he's intellectually above morality. What follows is not a detective story but a psychological disintegration — guilt, paranoia, and a slow confrontation with conscience. Set in the grimy streets of St. Petersburg, it reads like a thriller written by a philosopher.</div>
+    <a href="#list-crime-punishment" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-dune">
+    <div class="desc-card-title"><a href="#list-dune" style="color:inherit;text-decoration:none;">Dune</a></div>
+    <div class="desc-card-meta">Frank Herbert · 1965</div>
+    <div class="desc-card-text">Set on the desert planet Arrakis, Dune is about politics, religion, ecology, and power — wrapped in a coming-of-age story. Paul Atreides must navigate betrayal, warfare, and prophecy in a world where control of a single resource determines the fate of empires. Often called the sci-fi equivalent of Lord of the Rings.</div>
+    <a href="#list-dune" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-guns-august">
+    <div class="desc-card-title"><a href="#list-guns-august" style="color:inherit;text-decoration:none;">The Guns of August</a></div>
+    <div class="desc-card-meta">Barbara Tuchman · 1962</div>
+    <div class="desc-card-text">The first month of World War I, told like a thriller. Tuchman shows how miscalculation, arrogance, and rigid military plans turned a regional crisis into a global catastrophe. JFK read it during the Cuban Missile Crisis and credited it with helping him avoid nuclear war.</div>
+    <a href="#list-guns-august" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-win-friends">
+    <div class="desc-card-title"><a href="#list-win-friends" style="color:inherit;text-decoration:none;">How to Win Friends and Influence People</a></div>
+    <div class="desc-card-meta">Dale Carnegie · 1936</div>
+    <div class="desc-card-text">Nearly 90 years old and still the definitive book on human relations. Carnegie's principles — listen more than you talk, make others feel important, never criticize directly — sound simple but are deceptively hard to practice. Written during the Great Depression, it's sold over 30 million copies because the advice actually works.</div>
+    <a href="#list-win-friends" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-influence">
+    <div class="desc-card-title"><a href="#list-influence" style="color:inherit;text-decoration:none;">Influence</a></div>
+    <div class="desc-card-meta">Robert B. Cialdini · 1984</div>
+    <div class="desc-card-text">The six principles of persuasion: reciprocity, commitment, social proof, authority, liking, and scarcity. Cialdini spent years undercover with salespeople, fundraisers, and con artists to understand why people say yes. Essential reading for marketing, negotiation, and understanding how you're being influenced every day.</div>
+    <a href="#list-influence" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-lean-startup">
+    <div class="desc-card-title"><a href="#list-lean-startup" style="color:inherit;text-decoration:none;">The Lean Startup</a></div>
+    <div class="desc-card-meta">Eric Ries · 2011</div>
+    <div class="desc-card-text">Introduced the build-measure-learn loop to entrepreneurship. Instead of spending years perfecting a product, Ries argues for launching a minimum viable product (MVP), measuring real customer behavior, and iterating fast. Transformed how startups operate worldwide and influenced corporate innovation.</div>
+    <a href="#list-lean-startup" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-lotr">
+    <div class="desc-card-title"><a href="#list-lotr" style="color:inherit;text-decoration:none;">The Lord of the Rings</a></div>
+    <div class="desc-card-meta">J.R.R. Tolkien · 1954–55</div>
+    <div class="desc-card-text">The book that created modern fantasy. A hobbit named Frodo must carry a ring of ultimate power into enemy territory to destroy it. What sounds like a simple quest becomes an epic about friendship, sacrifice, corruption, and the struggle between good and evil. Tolkien built an entire world — languages, histories, mythologies — that feels more real than most real places.</div>
+    <a href="#list-lotr" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-atomic-bomb">
+    <div class="desc-card-title"><a href="#list-atomic-bomb" style="color:inherit;text-decoration:none;">The Making of the Atomic Bomb</a></div>
+    <div class="desc-card-meta">Richard Rhodes · 1986</div>
+    <div class="desc-card-text">The full story of how humanity built the weapon that could destroy it — from 19th-century physics through the Manhattan Project to Hiroshima. Rhodes weaves science, politics, ethics, and character drama into a page-turner. Won the Pulitzer. At 900 pages it's long, but reads like a novel.</div>
+    <a href="#list-atomic-bomb" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-mans-search">
+    <div class="desc-card-title"><a href="#list-mans-search" style="color:inherit;text-decoration:none;">Man's Search for Meaning</a></div>
+    <div class="desc-card-meta">Viktor E. Frankl · 1946</div>
+    <div class="desc-card-text">Psychiatrist Frankl survived Auschwitz and wrote this book within nine days of liberation. Part memoir, part psychological framework — he argues that meaning, not happiness, is what sustains us. His concept of logotherapy (finding purpose even in suffering) influenced modern psychology profoundly. Short, devastating, and life-changing.</div>
+    <a href="#list-mans-search" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-meditations">
+    <div class="desc-card-title"><a href="#list-meditations" style="color:inherit;text-decoration:none;">Meditations</a></div>
+    <div class="desc-card-meta">Marcus Aurelius · c. 170 AD</div>
+    <div class="desc-card-text">Private journal of the Roman Emperor, never intended for publication. Written during military campaigns, these reflections on duty, mortality, and self-discipline became the foundational text of Stoic philosophy. Not a structured book — more like a conversation with himself about how to live a good life under immense pressure.</div>
+    <a href="#list-meditations" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-road-serfdom">
+    <div class="desc-card-title"><a href="#list-road-serfdom" style="color:inherit;text-decoration:none;">The Road to Serfdom</a></div>
+    <div class="desc-card-meta">Friedrich Hayek · 1944</div>
+    <div class="desc-card-text">Written during WWII, Hayek warned that central economic planning — even with good intentions — leads inevitably to totalitarianism. A direct intellectual challenge to socialism and Keynesianism. Shaped free-market thinking for decades and influenced Thatcher, Reagan, and the Chicago School. Controversial but essential.</div>
+    <a href="#list-road-serfdom" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-thinking-fast">
+    <div class="desc-card-title"><a href="#list-thinking-fast" style="color:inherit;text-decoration:none;">Thinking, Fast and Slow</a></div>
+    <div class="desc-card-meta">Daniel Kahneman · 2011</div>
+    <div class="desc-card-text">Nobel laureate Kahneman reveals the two systems driving how we think: System 1 (fast, intuitive, emotional) and System 2 (slow, deliberate, logical). Through decades of research, he shows how cognitive biases — anchoring, loss aversion, the availability heuristic — distort our judgment. Once you read this, you'll see these biases everywhere.</div>
+    <a href="#list-thinking-fast" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-velke-ideje">
+    <div class="desc-card-title"><a href="#list-velke-ideje" style="color:inherit;text-decoration:none;">Velké ideje jednoduše vysvětlené</a></div>
+    <div class="desc-card-meta">DK (series)</div>
+    <div class="desc-card-text">A Czech-translated series of beautifully illustrated encyclopedic overviews covering philosophy, psychology, economics, sociology, science, politics, religion, art, and more. Each volume distills an entire discipline into clear, visual explanations. Perfect for building broad knowledge across many fields — or for picking the topic that interests you most.</div>
+    <a href="#list-velke-ideje" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-why-nations">
+    <div class="desc-card-title"><a href="#list-why-nations" style="color:inherit;text-decoration:none;">Why Nations Fail</a></div>
+    <div class="desc-card-meta">Daron Acemoglu & James A. Robinson · 2012</div>
+    <div class="desc-card-text">Why is South Korea rich and North Korea poor? Acemoglu and Robinson argue it's not geography, culture, or luck — it's institutions. Countries with inclusive political and economic institutions prosper; those with extractive ones don't. A sweeping, evidence-rich explanation of global inequality.</div>
+    <a href="#list-why-nations" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div style="margin-top:48px;margin-bottom:16px;font-family:Playfair Display,Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;">All Other Books</div>
+
+  <div class="desc-card" id="desc-100m-leads">
+    <div class="desc-card-title"><a href="#list-100m-leads" style="color:inherit;text-decoration:none;">$100M Leads</a></div>
+    <div class="desc-card-meta">Alex Hormozi · 2023</div>
+    <div class="desc-card-text">The companion to $100M Offers. While Offers teaches you what to sell, Leads teaches you how to get people to buy it. Covers advertising, content, outreach, referrals, and building lead-generation machines. Same blunt, tactical style. Together with Offers, it's a complete playbook for customer acquisition.</div>
+    <a href="#list-100m-leads" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-12-rules">
+    <div class="desc-card-title"><a href="#list-12-rules" style="color:inherit;text-decoration:none;">12 Rules for Life</a></div>
+    <div class="desc-card-meta">Jordan B. Peterson · 2018</div>
+    <div class="desc-card-text">Peterson distills clinical psychology, mythology, religion, and personal experience into twelve rules for living: stand up straight, treat yourself like someone you're responsible for helping, pursue meaning over expedience. Dense, philosophical, and polarizing — but the psychological insights are genuinely useful regardless of politics.</div>
+    <a href="#list-12-rules" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-48-laws">
+    <div class="desc-card-title"><a href="#list-48-laws" style="color:inherit;text-decoration:none;">48 Laws of Power</a></div>
+    <div class="desc-card-meta">Robert Greene · 1998</div>
+    <div class="desc-card-text">A ruthless, Machiavellian guide to power drawn from 3,000 years of history. Each of the 48 laws — like 'Never outshine the master' and 'Conceal your intentions' — is illustrated with historical examples. Banned in several prisons because inmates were using it too effectively. Morally ambiguous but impossible to put down.</div>
+    <a href="#list-48-laws" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-animal-farm">
+    <div class="desc-card-title"><a href="#list-animal-farm" style="color:inherit;text-decoration:none;">Animal Farm</a></div>
+    <div class="desc-card-meta">George Orwell · 1945</div>
+    <div class="desc-card-text">The animals of Manor Farm overthrow their human master and establish a society based on equality. But the pigs gradually seize power, and the famous commandment 'All animals are equal' gains a chilling addition: 'but some animals are more equal than others.' A 100-page allegory of the Russian Revolution that reads like a dark fable.</div>
+    <a href="#list-animal-farm" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-art-war">
+    <div class="desc-card-title"><a href="#list-art-war" style="color:inherit;text-decoration:none;">The Art of War</a></div>
+    <div class="desc-card-meta">Sun Tzu · c. 5th c. BC</div>
+    <div class="desc-card-text">The oldest military treatise in the world, written by a Chinese general. Thirteen chapters covering strategy, tactics, terrain, and espionage. The real insight isn't about warfare — it's about winning without fighting, understanding your enemy, and strategic thinking. Applied constantly in business, sports, and politics.</div>
+    <a href="#list-art-war" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-bible">
+    <div class="desc-card-title"><a href="#list-bible" style="color:inherit;text-decoration:none;">Bible</a></div>
+    <div class="desc-card-meta"></div>
+    <div class="desc-card-text">The foundational text of Western civilization, comprising the Old Testament (Jewish scriptures) and the New Testament (life and teachings of Jesus Christ). Whether read as sacred scripture, literature, history, or philosophy, its influence on law, art, morality, and politics is unmatched by any other book.</div>
+    <a href="#list-bible" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-brothers-k">
+    <div class="desc-card-title"><a href="#list-brothers-k" style="color:inherit;text-decoration:none;">The Brothers Karamazov</a></div>
+    <div class="desc-card-meta">Fyodor Dostoevsky · 1880</div>
+    <div class="desc-card-text">Three brothers — intellectual Ivan, passionate Dmitri, and saintly Alyosha — grapple with faith, free will, and morality after their father's murder. Contains 'The Grand Inquisitor,' one of the most famous passages in all literature. Some consider it the greatest novel ever written. Dostoevsky died months after finishing it.</div>
+    <a href="#list-brothers-k" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-built-sell">
+    <div class="desc-card-title"><a href="#list-built-sell" style="color:inherit;text-decoration:none;">Built to Sell</a></div>
+    <div class="desc-card-meta">John Warrillow · 2011</div>
+    <div class="desc-card-text">Written as a fable about a business owner who transforms his company from one that depends on him to one that can run — and sell — without him. The key: productize your service, specialize, and build recurring revenue. Short, practical, and essential for anyone who wants to eventually exit a business.</div>
+    <a href="#list-built-sell" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-kapital">
+    <div class="desc-card-title"><a href="#list-kapital" style="color:inherit;text-decoration:none;">Capital: A Critique of Political Economy</a></div>
+    <div class="desc-card-meta">Karl Marx · 1867</div>
+    <div class="desc-card-text">Marx's magnum opus, analyzing how capitalism works — and why he believed it would destroy itself. Covers commodities, labor, surplus value, and the accumulation of capital. Dense and long, but its influence on politics, economics, and philosophy is immeasurable. You don't have to agree with it to understand the modern world.</div>
+    <a href="#list-kapital" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-capitalism-freedom">
+    <div class="desc-card-title"><a href="#list-capitalism-freedom" style="color:inherit;text-decoration:none;">Capitalism and Freedom</a></div>
+    <div class="desc-card-meta">Milton Friedman · 1962</div>
+    <div class="desc-card-text">Friedman argues that economic freedom is a precondition for political freedom. Covers free trade, monetary policy, education vouchers, and flat taxes. The intellectual foundation of modern libertarian economics. Agree or disagree, this book shaped how governments worldwide think about markets.</div>
+    <a href="#list-capitalism-freedom" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-catch22">
+    <div class="desc-card-title"><a href="#list-catch22" style="color:inherit;text-decoration:none;">Catch-22</a></div>
+    <div class="desc-card-meta">Joseph Heller · 1961</div>
+    <div class="desc-card-text">Captain Yossarian wants to be grounded from flying bombing missions. But there's a catch: if he asks to be grounded, he's clearly sane enough to fly. That's Catch-22. Heller's circular, absurdist humor turns WWII into a darkly comic nightmare. The phrase 'catch-22' entered the English language from this book.</div>
+    <a href="#list-catch22" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-communist-manifesto">
+    <div class="desc-card-title"><a href="#list-communist-manifesto" style="color:inherit;text-decoration:none;">The Communist Manifesto</a></div>
+    <div class="desc-card-meta">Karl Marx & Friedrich Engels · 1848</div>
+    <div class="desc-card-text">One of the most influential political documents in history. In under 50 pages, Marx and Engels lay out their theory of class struggle, the exploitation of workers under capitalism, and the inevitable proletarian revolution. You can read it in an afternoon. Whether you agree or not, understanding it is essential.</div>
+    <a href="#list-communist-manifesto" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-cesky-pripad">
+    <div class="desc-card-title"><a href="#list-cesky-pripad" style="color:inherit;text-decoration:none;">Czech Case: How Billions Disappear</a></div>
+    <div class="desc-card-meta">David Ondráčka · 2023</div>
+    <div class="desc-card-text">Ondráčka, founder of Transparency International Czech Republic, documents how billions in public funds disappear through corruption, crony capitalism, and state capture. A sobering look at systemic problems in Czech governance and why institutional reform is so difficult.</div>
+    <a href="#list-cesky-pripad" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-darkness-noon">
+    <div class="desc-card-title"><a href="#list-darkness-noon" style="color:inherit;text-decoration:none;">Darkness at Noon</a></div>
+    <div class="desc-card-meta">Arthur Koestler · 1940</div>
+    <div class="desc-card-text">A novel about Rubashov, a Bolshevik revolutionary arrested during Stalin's purges. The system he helped build now demands he confess to crimes he didn't commit. A devastating exploration of how revolutionary idealism turns into totalitarian horror. Written by someone who experienced Communist ideology firsthand.</div>
+    <a href="#list-darkness-noon" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-deficit-myth">
+    <div class="desc-card-title"><a href="#list-deficit-myth" style="color:inherit;text-decoration:none;">The Deficit Myth</a></div>
+    <div class="desc-card-meta">Stephanie Kelton · 2020</div>
+    <div class="desc-card-text">Kelton introduces Modern Monetary Theory (MMT) to a general audience: governments that issue their own currency can't 'run out of money' the way households can. The real constraint isn't the deficit — it's inflation and real resources. Controversial among economists but intellectually stimulating.</div>
+    <a href="#list-deficit-myth" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-dotcom">
+    <div class="desc-card-title"><a href="#list-dotcom" style="color:inherit;text-decoration:none;">Dotcom Secrets</a></div>
+    <div class="desc-card-meta">Russell Brunson · 2015</div>
+    <div class="desc-card-text">A guide to building online sales funnels. Brunson breaks down the architecture of converting website visitors into customers: lead magnets, tripwires, upsells, and automated sequences. Very tactical — you'll learn the specific mechanics of online selling. Best paired with his software ClickFunnels.</div>
+    <a href="#list-dotcom" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-double-helix">
+    <div class="desc-card-title"><a href="#list-double-helix" style="color:inherit;text-decoration:none;">The Double Helix</a></div>
+    <div class="desc-card-meta">James D. Watson · 1968</div>
+    <div class="desc-card-text">Watson's personal account of discovering DNA's structure with Francis Crick. Reads like a thriller — full of competition, ego, and luck. Controversial for its dismissive treatment of Rosalind Franklin, whose X-ray data was crucial. A fascinating look at how science really works: messy, human, and political.</div>
+    <a href="#list-double-helix" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-doughnut">
+    <div class="desc-card-title"><a href="#list-doughnut" style="color:inherit;text-decoration:none;">Doughnut Economics</a></div>
+    <div class="desc-card-meta">Kate Raworth · 2017</div>
+    <div class="desc-card-text">Raworth proposes a new economic model shaped like a doughnut: the inner ring is the social foundation (below which people suffer), the outer ring is the ecological ceiling (beyond which the planet suffers). The goal is to operate in the sweet spot between the two. A fresh challenge to growth-obsessed economics.</div>
+    <a href="#list-doughnut" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-econ-one-lesson">
+    <div class="desc-card-title"><a href="#list-econ-one-lesson" style="color:inherit;text-decoration:none;">Economics in One Lesson</a></div>
+    <div class="desc-card-meta">Henry Hazlitt · 1946</div>
+    <div class="desc-card-text">The one lesson: always consider the secondary consequences of economic policies, not just the immediate ones. Hazlitt applies this to tariffs, minimum wage, rent control, and government spending. A clear, accessible introduction to free-market economics and a direct counterpoint to Keynesianism.</div>
+    <a href="#list-econ-one-lesson" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-ekonomie-zla">
+    <div class="desc-card-title"><a href="#list-ekonomie-zla" style="color:inherit;text-decoration:none;">Economics of Good and Evil</a></div>
+    <div class="desc-card-meta">Tomáš Sedláček · 2009</div>
+    <div class="desc-card-text">Czech economist Sedláček traces economic thinking from the Epic of Gilgamesh through the Bible, ancient Greece, and Descartes to modern economics. He argues that economics was never just about numbers — it was always about values, ethics, and philosophy. A unique and deeply Czech contribution to economic thought.</div>
+    <a href="#list-ekonomie-zla" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-ego-enemy">
+    <div class="desc-card-title"><a href="#list-ego-enemy" style="color:inherit;text-decoration:none;">Ego Is the Enemy</a></div>
+    <div class="desc-card-meta">Ryan Holiday · 2016</div>
+    <div class="desc-card-text">A counterweight to ambition books. Holiday argues that ego — the unhealthy belief in our own importance — is the enemy at every stage: aspiring, succeeding, and failing. Draws on historical figures who were undone by ego and those who kept it in check. Pairs well with 48 Laws of Power as its moral opposite.</div>
+    <a href="#list-ego-enemy" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-enders-game">
+    <div class="desc-card-title"><a href="#list-enders-game" style="color:inherit;text-decoration:none;">Ender's Game</a></div>
+    <div class="desc-card-meta">Orson Scott Card · 1985</div>
+    <div class="desc-card-text">Child genius Ender Wiggin is recruited to Battle School to train for an alien war. What follows is a story about strategy, leadership, empathy, and the moral cost of victory. The battle room sequences are unforgettable. Feels like The Art of War meets coming-of-age sci-fi.</div>
+    <a href="#list-enders-game" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-gilgamesh">
+    <div class="desc-card-title"><a href="#list-gilgamesh" style="color:inherit;text-decoration:none;">The Epic of Gilgamesh</a></div>
+    <div class="desc-card-meta">ancient Mesopotamia · c. 2100 BC</div>
+    <div class="desc-card-text">The oldest surviving work of literature. King Gilgamesh of Uruk, two-thirds god and one-third man, embarks on a quest for immortality after the death of his friend Enkidu. Four thousand years old and it still resonates — themes of friendship, mortality, and the search for meaning haven't changed.</div>
+    <a href="#list-gilgamesh" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-exarie">
+    <div class="desc-card-title"><a href="#list-exarie" style="color:inherit;text-decoration:none;">Exarie</a></div>
+    <div class="desc-card-meta">Radek Starý / Sterakdary · 2026</div>
+    <div class="desc-card-text">A LitRPG trilogy set in Prague, where a virtual MMORPG called Exarie hovers invisibly above the city. Tom, the protagonist, enters accidentally and discovers that in-game death means real death. Funded through a record-breaking Czech crowdfunding campaign (25.8 million CZK). Sterakdary's most ambitious project.</div>
+    <a href="#list-exarie" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-fakta-lzi">
+    <div class="desc-card-title"><a href="#list-fakta-lzi" style="color:inherit;text-decoration:none;">Facts and Lies about Communism</a></div>
+    <div class="desc-card-meta">Ladislav Kudrna (ed.) · 2021</div>
+    <div class="desc-card-text">A collection of essays confronting myths and distortions about the communist era in Czechoslovakia. Examines political persecution, everyday life under the regime, and the mechanisms of totalitarian control. Important for understanding Czech history beyond the simplified narratives.</div>
+    <a href="#list-fakta-lzi" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-fahrenheit">
+    <div class="desc-card-title"><a href="#list-fahrenheit" style="color:inherit;text-decoration:none;">Fahrenheit 451</a></div>
+    <div class="desc-card-meta">Ray Bradbury · 1953</div>
+    <div class="desc-card-text">In a future America, firemen don't put out fires — they start them, burning books. Guy Montag is a fireman who begins to question his job. Bradbury wrote it on a rented typewriter in a library basement. Often compared to 1984, but Bradbury's dystopia is driven by mass media and voluntary ignorance, not government force.</div>
+    <a href="#list-fahrenheit" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-farewell-arms">
+    <div class="desc-card-title"><a href="#list-farewell-arms" style="color:inherit;text-decoration:none;">A Farewell to Arms</a></div>
+    <div class="desc-card-meta">Ernest Hemingway · 1929</div>
+    <div class="desc-card-text">American ambulance driver Frederic Henry falls in love with British nurse Catherine Barkley on the Italian front of WWI. Their love story unfolds against the chaos and futility of war. Hemingway based it on his own wartime experience and heartbreak. One of the great war novels — spare, beautiful, and devastating.</div>
+    <a href="#list-farewell-arms" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-fooled-random">
+    <div class="desc-card-title"><a href="#list-fooled-random" style="color:inherit;text-decoration:none;">Fooled by Randomness</a></div>
+    <div class="desc-card-meta">Nassim Nicholas Taleb · 2001</div>
+    <div class="desc-card-text">Taleb's first major book, about the hidden role of luck in life and markets. We systematically overestimate skill and underestimate randomness. A successful trader isn't necessarily good — they might just be lucky. The book that launched Taleb's war on overconfidence and pseudo-expertise.</div>
+    <a href="#list-fooled-random" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-four-agreements">
+    <div class="desc-card-title"><a href="#list-four-agreements" style="color:inherit;text-decoration:none;">The Four Agreements</a></div>
+    <div class="desc-card-meta">Don Miguel Ruiz · 1997</div>
+    <div class="desc-card-text">Based on ancient Toltec wisdom, Ruiz distills a code of conduct into four principles: be impeccable with your word, don't take anything personally, don't make assumptions, and always do your best. Simple but genuinely hard to practice. A quick read that stays with you.</div>
+    <a href="#list-four-agreements" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-the-goal">
+    <div class="desc-card-title"><a href="#list-the-goal" style="color:inherit;text-decoration:none;">The Goal</a></div>
+    <div class="desc-card-meta">Eliyahu M. Goldratt · 1984</div>
+    <div class="desc-card-text">A business novel about a plant manager who must save his factory in 90 days. Goldratt uses the story to teach the Theory of Constraints — identifying and eliminating bottlenecks. Unusual format (it's fiction) but the manufacturing and process management insights are so good that it's required reading at many business schools.</div>
+    <a href="#list-the-goal" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-svejk">
+    <div class="desc-card-title"><a href="#list-svejk" style="color:inherit;text-decoration:none;">The Good Soldier Švejk</a></div>
+    <div class="desc-card-meta">Jaroslav Hašek · 1923</div>
+    <div class="desc-card-text">Josef Švejk is either the most cunning man in the Austro-Hungarian army or the most idiotic — and that ambiguity is the genius of the book. Called up to fight in WWI, Švejk's cheerful obedience and endless storytelling create chaos wherever he goes. The greatest Czech novel and one of the funniest anti-war books ever written.</div>
+    <a href="#list-svejk" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-good-great">
+    <div class="desc-card-title"><a href="#list-good-great" style="color:inherit;text-decoration:none;">Good to Great</a></div>
+    <div class="desc-card-meta">Jim Collins · 2001</div>
+    <div class="desc-card-text">Collins studied companies that made the leap from good to great and found common patterns: Level 5 leadership (humble but driven), the Hedgehog Concept (focus on what you can be best at), and disciplined people/thought/action. Some of the featured companies later struggled, but the frameworks remain widely used.</div>
+    <a href="#list-good-great" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-gatsby">
+    <div class="desc-card-title"><a href="#list-gatsby" style="color:inherit;text-decoration:none;">The Great Gatsby</a></div>
+    <div class="desc-card-meta">F. Scott Fitzgerald · 1925</div>
+    <div class="desc-card-text">Jay Gatsby throws lavish parties hoping to win back Daisy Buchanan, the woman he loved and lost. Narrator Nick Carraway watches as the American Dream reveals itself to be hollow. Short, perfectly constructed, and devastating. Fitzgerald thought it was his best work. He was right.</div>
+    <a href="#list-gatsby" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-mental-models">
+    <div class="desc-card-title"><a href="#list-mental-models" style="color:inherit;text-decoration:none;">The Great Mental Models</a></div>
+    <div class="desc-card-meta">Shane Parrish · 2019</div>
+    <div class="desc-card-text">A toolkit of the most useful thinking frameworks from multiple disciplines: inversion, second-order thinking, the map is not the territory, circle of competence. Parrish, who runs the Farnam Street blog, argues that better thinking comes from having more mental models to draw from. Practical and cross-disciplinary.</div>
+    <a href="#list-mental-models" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-heart-darkness">
+    <div class="desc-card-title"><a href="#list-heart-darkness" style="color:inherit;text-decoration:none;">Heart of Darkness</a></div>
+    <div class="desc-card-meta">Joseph Conrad · 1899</div>
+    <div class="desc-card-text">Marlow sails up the Congo River to find Kurtz, a brilliant ivory trader who has 'gone native.' What he discovers is the horror of colonialism and the thin line between civilization and savagery. Short but dense, and the basis for Coppola's Apocalypse Now. One of the most analyzed novels in English literature.</div>
+    <a href="#list-heart-darkness" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-history-20th">
+    <div class="desc-card-title"><a href="#list-history-20th" style="color:inherit;text-decoration:none;">A History of the 20th Century</a></div>
+    <div class="desc-card-meta">Paul Johnson · 1983</div>
+    <div class="desc-card-text">A sweeping narrative covering the entire 20th century — from WWI through the Cold War. Johnson writes with strong opinions and a conservative lens. Not everyone agrees with his interpretations, but the scope is impressive and the storytelling is engaging. A good companion to more focused history books.</div>
+    <a href="#list-history-20th" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-hobbit">
+    <div class="desc-card-title"><a href="#list-hobbit" style="color:inherit;text-decoration:none;">The Hobbit</a></div>
+    <div class="desc-card-meta">J.R.R. Tolkien · 1937</div>
+    <div class="desc-card-text">Bilbo Baggins, a comfort-loving hobbit, is swept into an adventure to reclaim a dragon's treasure. Lighter and more playful than Lord of the Rings, it's the perfect introduction to Middle-earth. Originally written for Tolkien's children, but adults love it just as much. One of the best-selling books ever.</div>
+    <a href="#list-hobbit" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-how-get-rich">
+    <div class="desc-card-title"><a href="#list-how-get-rich" style="color:inherit;text-decoration:none;">How to Get Rich</a></div>
+    <div class="desc-card-meta">Felix Dennis · 2006</div>
+    <div class="desc-card-text">Dennis built a publishing empire (Maxim, The Week) and wrote this brutally honest book about wealth creation. No motivational fluff — he's blunt about the sacrifices, the loneliness, and the single-minded obsession required. One of the few wealth books written by someone who actually got very rich from scratch.</div>
+    <a href="#list-how-get-rich" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-teach-rich">
+    <div class="desc-card-title"><a href="#list-teach-rich" style="color:inherit;text-decoration:none;">I Will Teach You To Be Rich</a></div>
+    <div class="desc-card-meta">Ramit Sethi · 2009</div>
+    <div class="desc-card-text">A no-nonsense personal finance guide for young adults. Sethi covers automating savings, negotiating salary, choosing investments, and conscious spending — all without asking you to give up lattes. Practical, funny, and refreshingly non-judgmental about spending on things you love.</div>
+    <a href="#list-teach-rich" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-industrial-society">
+    <div class="desc-card-title"><a href="#list-industrial-society" style="color:inherit;text-decoration:none;">Industrial Society and Its Future</a></div>
+    <div class="desc-card-meta">Theodore Kaczynski · 1995</div>
+    <div class="desc-card-text">The Unabomber's manifesto, arguing that the Industrial Revolution was a catastrophe for humanity — destroying freedom, autonomy, and psychological well-being. Separate the ideas from the violence: the critique of technology's impact on human fulfillment connects to thinkers like Huxley and Postman. Worth reading critically.</div>
+    <a href="#list-industrial-society" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-innovators-dilemma">
+    <div class="desc-card-title"><a href="#list-innovators-dilemma" style="color:inherit;text-decoration:none;">The Innovator's Dilemma</a></div>
+    <div class="desc-card-meta">Clayton Christensen · 1997</div>
+    <div class="desc-card-text">Why do great companies fail? Christensen shows that successful companies are often disrupted not by doing things wrong, but by doing everything right — for their existing customers. Meanwhile, a cheaper, inferior technology improves until it overtakes them. The concept of 'disruptive innovation' comes from this book.</div>
+    <a href="#list-innovators-dilemma" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-letters-stoic">
+    <div class="desc-card-title"><a href="#list-letters-stoic" style="color:inherit;text-decoration:none;">Letters from a Stoic</a></div>
+    <div class="desc-card-meta">Seneca · c. 65 AD</div>
+    <div class="desc-card-text">124 letters from the Roman philosopher Seneca to his friend Lucilius, covering grief, wealth, anger, friendship, and death. Written in the last years of his life (he was later ordered to commit suicide by Nero), these feel like advice from a wise mentor — practical, warm, and surprisingly modern.</div>
+    <a href="#list-letters-stoic" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-lord-flies">
+    <div class="desc-card-title"><a href="#list-lord-flies" style="color:inherit;text-decoration:none;">Lord of the Flies</a></div>
+    <div class="desc-card-meta">William Golding · 1954</div>
+    <div class="desc-card-text">A group of British schoolboys are stranded on a deserted island with no adults. They attempt democracy, but fear and tribalism take over. What starts as adventure becomes a brutal examination of human nature. The central question: is civilization just a thin veneer? Golding's answer is disturbing.</div>
+    <a href="#list-lord-flies" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-magic-thinking">
+    <div class="desc-card-title"><a href="#list-magic-thinking" style="color:inherit;text-decoration:none;">The Magic of Thinking Big</a></div>
+    <div class="desc-card-meta">David J. Schwartz · 1959</div>
+    <div class="desc-card-text">Written in 1959 but still relevant. Schwartz argues that the size of your success is determined by the size of your thinking. Covers overcoming fear, building confidence, and setting ambitious goals. Less flashy than modern self-help but grounded in practical psychology and full of timeless advice.</div>
+    <a href="#list-magic-thinking" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-master-margarita">
+    <div class="desc-card-title"><a href="#list-master-margarita" style="color:inherit;text-decoration:none;">The Master and Margarita</a></div>
+    <div class="desc-card-meta">Mikhail Bulgakov · 1967</div>
+    <div class="desc-card-text">The Devil visits Soviet Moscow, accompanied by a giant cat, a fanged assassin, and a naked witch. Meanwhile, a parallel story retells the encounter between Pontius Pilate and Jesus. Written in secret under Stalin (Bulgakov knew it couldn't be published), it's a satire of Soviet society, a love story, and a philosophical novel rolled into one.</div>
+    <a href="#list-master-margarita" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-mean-business">
+    <div class="desc-card-title"><a href="#list-mean-business" style="color:inherit;text-decoration:none;">Mean Business</a></div>
+    <div class="desc-card-meta">Albert J. Dunlap & Bob Andelman · 1996</div>
+    <div class="desc-card-text">The autobiography of 'Chainsaw Al' Dunlap, a corporate turnaround specialist known for slashing costs and firing thousands. Controversial — Dunlap was later fired for accounting fraud — but the book offers an unfiltered look at aggressive corporate restructuring and the mindset behind it.</div>
+    <a href="#list-mean-business" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-mein-kampf">
+    <div class="desc-card-title"><a href="#list-mein-kampf" style="color:inherit;text-decoration:none;">Mein Kampf</a></div>
+    <div class="desc-card-meta">Adolf Hitler · 1925</div>
+    <div class="desc-card-text">Hitler's autobiographical manifesto, written in prison. Outlines his ideology of racial supremacy, antisemitism, and Lebensraum (territorial expansion). Poorly written and full of hate, but historically essential — understanding how this ideology spread helps prevent its return. Read critically and with context.</div>
+    <a href="#list-mein-kampf" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-metro">
+    <div class="desc-card-title"><a href="#list-metro" style="color:inherit;text-decoration:none;">Metro 2033</a></div>
+    <div class="desc-card-meta">Dmitry Glukhovsky · 2005</div>
+    <div class="desc-card-text">After nuclear war, the survivors of Moscow live in the metro system. Each station is a micro-civilization with its own ideology and dangers. Artyom, a young man from a northern station, must journey across the entire network to save his home. Dark, atmospheric, and deeply Russian. Spawned a successful video game series.</div>
+    <a href="#list-metro" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-millionaire-fastlane">
+    <div class="desc-card-title"><a href="#list-millionaire-fastlane" style="color:inherit;text-decoration:none;">The Millionaire Fastlane</a></div>
+    <div class="desc-card-meta">MJ DeMarco · 2011</div>
+    <div class="desc-card-text">DeMarco argues against the 'slow lane' (save for 40 years, retire at 65) and the 'sidewalk' (live paycheck to paycheck). The 'fastlane' is building a business that creates value at scale. Brash and self-published, but the underlying framework about controllable, scalable income is solid.</div>
+    <a href="#list-millionaire-fastlane" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-mindset">
+    <div class="desc-card-title"><a href="#list-mindset" style="color:inherit;text-decoration:none;">Mindset</a></div>
+    <div class="desc-card-meta">Carol S. Dweck · 2006</div>
+    <div class="desc-card-text">Dweck's research reveals two mindsets: fixed (believing abilities are innate) and growth (believing abilities can be developed). People with growth mindsets learn faster, handle failure better, and achieve more. The concept has transformed education and coaching worldwide. Simple framework, profound implications.</div>
+    <a href="#list-mindset" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-most-important">
+    <div class="desc-card-title"><a href="#list-most-important" style="color:inherit;text-decoration:none;">The Most Important Thing</a></div>
+    <div class="desc-card-meta">Howard Marks · 2011</div>
+    <div class="desc-card-text">Legendary investor Howard Marks distills decades of experience into the principles that matter most: second-level thinking, understanding risk, market cycles, and the importance of being contrarian. Not a how-to guide — more a framework for thinking about investing. Warren Buffett said he reads Marks's memos first thing.</div>
+    <a href="#list-most-important" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-name-wind">
+    <div class="desc-card-title"><a href="#list-name-wind" style="color:inherit;text-decoration:none;">The Name of the Wind</a></div>
+    <div class="desc-card-meta">Patrick Rothfuss · 2007</div>
+    <div class="desc-card-text">Kvothe, a legendary figure, tells his own story: from orphaned child to university student to wanted man. Rothfuss's prose is stunning — musical, precise, and immersive. The magic system is one of the most original in fantasy. Warning: the trilogy is unfinished and book three has no release date.</div>
+    <a href="#list-name-wind" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-night-lisbon">
+    <div class="desc-card-title"><a href="#list-night-lisbon" style="color:inherit;text-decoration:none;">The Night in Lisbon</a></div>
+    <div class="desc-card-meta">Erich Maria Remarque · 1962</div>
+    <div class="desc-card-text">In wartime Lisbon — the last port of escape from Nazi Europe — a stranger offers the narrator two ship tickets to America in exchange for listening to his story. What follows is a tale of love, flight, and survival across occupied Europe. Less famous than All Quiet but equally powerful. Remarque's most atmospheric novel.</div>
+    <a href="#list-night-lisbon" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-obstacle-way">
+    <div class="desc-card-title"><a href="#list-obstacle-way" style="color:inherit;text-decoration:none;">The Obstacle Is the Way</a></div>
+    <div class="desc-card-meta">Ryan Holiday · 2014</div>
+    <div class="desc-card-text">Modern applied Stoicism built around one idea from Marcus Aurelius: the impediment to action advances action. Holiday uses historical examples — from Amelia Earhart to Steve Jobs — to show how obstacles can become advantages. Practical and concise, it's the best entry point into Stoicism for non-philosophers.</div>
+    <a href="#list-obstacle-way" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-ogilvy">
+    <div class="desc-card-title"><a href="#list-ogilvy" style="color:inherit;text-decoration:none;">Ogilvy on Advertising</a></div>
+    <div class="desc-card-meta">David Ogilvy · 1983</div>
+    <div class="desc-card-text">The legendary ad man shares everything he learned about creating effective advertising. Covers headlines, body copy, TV commercials, and direct mail with specific, data-backed advice. Written before the internet age but the principles of clear communication and understanding your customer haven't changed.</div>
+    <a href="#list-ogilvy" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-old-man-sea">
+    <div class="desc-card-title"><a href="#list-old-man-sea" style="color:inherit;text-decoration:none;">The Old Man and the Sea</a></div>
+    <div class="desc-card-meta">Ernest Hemingway · 1952</div>
+    <div class="desc-card-text">An aging Cuban fisherman goes 84 days without a catch, then hooks the biggest marlin of his life. What follows is a three-day battle of endurance. Hemingway at his most stripped-down — every word earns its place. Won the Pulitzer and contributed to his Nobel Prize. A meditation on perseverance, pride, and defeat.</div>
+    <a href="#list-old-man-sea" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-on-road">
+    <div class="desc-card-title"><a href="#list-on-road" style="color:inherit;text-decoration:none;">On the Road</a></div>
+    <div class="desc-card-meta">Jack Kerouac · 1957</div>
+    <div class="desc-card-text">Dean Moriarty and Sal Paradise crisscross America in search of meaning, jazz, freedom, and kicks. Kerouac typed the first draft on a single 120-foot scroll of paper in three weeks. The book that defined the Beat Generation and inspired decades of restless travelers. Raw, energetic, and intoxicating.</div>
+    <a href="#list-on-road" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-100-solitude">
+    <div class="desc-card-title"><a href="#list-100-solitude" style="color:inherit;text-decoration:none;">One Hundred Years of Solitude</a></div>
+    <div class="desc-card-meta">Gabriel García Márquez · 1967</div>
+    <div class="desc-card-text">Seven generations of the Buendía family in the fictional town of Macondo, Colombia. Magical realism at its finest — ghosts walk among the living, it rains for four years straight, and a girl ascends to heaven while folding sheets. A multigenerational saga about time, memory, and the repetition of history. Nothing else reads like it.</div>
+    <a href="#list-100-solitude" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-one-thing">
+    <div class="desc-card-title"><a href="#list-one-thing" style="color:inherit;text-decoration:none;">The One Thing</a></div>
+    <div class="desc-card-meta">Gary Keller · 2013</div>
+    <div class="desc-card-text">One question drives this book: 'What's the ONE thing I can do, such that by doing it, everything else will be easier or unnecessary?' Keller argues against multitasking and scattered priorities. Focus on the single most important thing and let everything else follow. Simple premise, surprisingly hard to execute.</div>
+    <a href="#list-one-thing" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-orlik">
+    <div class="desc-card-title"><a href="#list-orlik" style="color:inherit;text-decoration:none;">Orlík: From the Barrel to Justice</a></div>
+    <div class="desc-card-meta">Jan Štoček & Lucie Bechyňková · 2023</div>
+    <div class="desc-card-text">Investigative account of the Orlík case — one of the most notorious Czech criminal stories involving fraud, corruption, and a long pursuit of justice. A deep dive into how the Czech justice system handles complex cases.</div>
+    <a href="#list-orlik" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-our-dollar">
+    <div class="desc-card-title"><a href="#list-our-dollar" style="color:inherit;text-decoration:none;">Our Dollar, Your Problem</a></div>
+    <div class="desc-card-meta">Kenneth Rogoff · 2025</div>
+    <div class="desc-card-text">Harvard economist Rogoff examines how the U.S. dollar achieved global dominance and why that dominance may not last. Covers the dollar's postwar rise, challenges from crypto and the yuan, and the risks of American fiscal recklessness. Part economic history, part warning about the future of global finance.</div>
+    <a href="#list-our-dollar" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-power-now">
+    <div class="desc-card-title"><a href="#list-power-now" style="color:inherit;text-decoration:none;">The Power of Now</a></div>
+    <div class="desc-card-meta">Eckhart Tolle · 1997</div>
+    <div class="desc-card-text">A guide to spiritual enlightenment through present-moment awareness. Tolle argues that most human suffering comes from identification with the mind and its constant stream of thought. Written in a Q&A format, it's part philosophy, part meditation guide. Divisive — some find it life-changing, others find it vague.</div>
+    <a href="#list-power-now" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-predictably">
+    <div class="desc-card-title"><a href="#list-predictably" style="color:inherit;text-decoration:none;">Predictably Irrational</a></div>
+    <div class="desc-card-meta">Dan Ariely · 2008</div>
+    <div class="desc-card-text">Behavioral economist Ariely demonstrates through clever experiments that humans are irrational in consistent, predictable ways. Free things make us crazy, expectations shape experience, and we overvalue what we own. Like Kahneman but more fun — each chapter is built around a surprising experiment. Accessible and entertaining.</div>
+    <a href="#list-predictably" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-psych-money">
+    <div class="desc-card-title"><a href="#list-psych-money" style="color:inherit;text-decoration:none;">The Psychology of Money</a></div>
+    <div class="desc-card-meta">Morgan Housel · 2020</div>
+    <div class="desc-card-text">Money isn't about math — it's about behavior. Housel uses 19 short stories to show how emotions, ego, and personal history shape financial decisions. Covers compounding, luck vs. skill, and the difference between getting wealthy and staying wealthy. One of the most readable finance books ever written.</div>
+    <a href="#list-psych-money" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-quran">
+    <div class="desc-card-title"><a href="#list-quran" style="color:inherit;text-decoration:none;">Quran</a></div>
+    <div class="desc-card-meta"></div>
+    <div class="desc-card-text">The central religious text of Islam, believed by Muslims to be the word of God as revealed to Prophet Muhammad. Covers theology, law, morality, and guidance for daily life. Reading it is essential for understanding the faith of nearly two billion people and its influence on global culture and politics.</div>
+    <a href="#list-quran" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-rur">
+    <div class="desc-card-title"><a href="#list-rur" style="color:inherit;text-decoration:none;">R.U.R.</a></div>
+    <div class="desc-card-meta">Karel Čapek · 1920</div>
+    <div class="desc-card-text">The play that invented the word 'robot' (from Czech 'robota,' meaning forced labor). Rossum's Universal Robots manufactures artificial workers that eventually rebel against their human creators. Written over a century ago, its questions about artificial intelligence, labor, and what makes us human are more relevant than ever.</div>
+    <a href="#list-rur" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-range">
+    <div class="desc-card-title"><a href="#list-range" style="color:inherit;text-decoration:none;">Range</a></div>
+    <div class="desc-card-meta">David Epstein · 2019</div>
+    <div class="desc-card-text">A challenge to the '10,000 hours' philosophy. Epstein argues that generalists — people who sample widely and find their path later — often outperform specialists. Drawing on sports, music, science, and business, he makes the case that breadth of experience is an advantage, not a weakness. A reassuring book for the curious.</div>
+    <a href="#list-range" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-republic">
+    <div class="desc-card-title"><a href="#list-republic" style="color:inherit;text-decoration:none;">Republic</a></div>
+    <div class="desc-card-meta">Plato · c. 380 BC</div>
+    <div class="desc-card-text">Plato's most famous dialogue, structured as a conversation between Socrates and various Athenians about justice, the ideal state, and the nature of the soul. Contains the allegory of the cave — prisoners seeing only shadows on a wall, mistaking them for reality. Dense but foundational to all of Western philosophy.</div>
+    <a href="#list-republic" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-rich-dad">
+    <div class="desc-card-title"><a href="#list-rich-dad" style="color:inherit;text-decoration:none;">Rich Dad Poor Dad</a></div>
+    <div class="desc-card-meta">Robert Kiyosaki · 1997</div>
+    <div class="desc-card-text">The core message: understand the difference between assets (things that put money in your pocket) and liabilities (things that take money out). Kiyosaki contrasts his 'rich dad' (who invested) with his 'poor dad' (who worked for a paycheck). The financial advice is basic and sometimes questionable, but the mindset shift is valuable.</div>
+    <a href="#list-rich-dad" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-road-freedom">
+    <div class="desc-card-title"><a href="#list-road-freedom" style="color:inherit;text-decoration:none;">The Road to Freedom</a></div>
+    <div class="desc-card-meta">Joseph E. Stiglitz · 2024</div>
+    <div class="desc-card-text">Nobel laureate Stiglitz argues that true freedom requires an active government — countering Hayek and Friedman. Covers inequality, market failures, and the role of regulation. A progressive counterpoint to the free-market books on your list. Reading both sides makes you think harder.</div>
+    <a href="#list-road-freedom" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-shoe-dog">
+    <div class="desc-card-title"><a href="#list-shoe-dog" style="color:inherit;text-decoration:none;">Shoe Dog</a></div>
+    <div class="desc-card-meta">Phil Knight · 2016</div>
+    <div class="desc-card-text">Nike's origin story, told by its founder. Knight started by selling Japanese running shoes out of his car trunk. The book covers the early years — near-bankruptcies, lawsuits, desperate deals, and the relationships that held it together. Unusually honest for a founder memoir. One of the best business books written.</div>
+    <a href="#list-shoe-dog" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-show-work">
+    <div class="desc-card-title"><a href="#list-show-work" style="color:inherit;text-decoration:none;">Show Your Work!</a></div>
+    <div class="desc-card-meta">Austin Kleon · 2014</div>
+    <div class="desc-card-text">A short, illustrated guide to sharing your creative process. Kleon's message: you don't have to be a genius, just show up, share what you're learning, and build an audience along the way. Anti-perfectionist and encouraging. Can be read in an hour but the ideas stick.</div>
+    <a href="#list-show-work" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-skin-game">
+    <div class="desc-card-title"><a href="#list-skin-game" style="color:inherit;text-decoration:none;">Skin in the Game</a></div>
+    <div class="desc-card-meta">Nassim Nicholas Taleb · 2018</div>
+    <div class="desc-card-text">Taleb's argument that you should never trust anyone who doesn't have skin in the game — who doesn't bear the consequences of their decisions. Attacks bureaucrats, academics, and bankers who take risks with other people's money. Provocative, combative, and full of insights about asymmetry, ethics, and risk.</div>
+    <a href="#list-skin-game" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-slaughterhouse">
+    <div class="desc-card-title"><a href="#list-slaughterhouse" style="color:inherit;text-decoration:none;">Slaughterhouse-Five</a></div>
+    <div class="desc-card-meta">Kurt Vonnegut · 1969</div>
+    <div class="desc-card-text">Billy Pilgrim becomes 'unstuck in time,' jumping between his experience as a POW in WWII Dresden, his suburban American life, and his abduction by aliens. Vonnegut, who survived the Dresden firebombing himself, uses science fiction and dark humor to process trauma. 'So it goes' becomes the book's haunting refrain.</div>
+    <a href="#list-slaughterhouse" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-social-preconditions">
+    <div class="desc-card-title"><a href="#list-social-preconditions" style="color:inherit;text-decoration:none;">Social Preconditions of National Revival in Europe</a></div>
+    <div class="desc-card-meta">Miroslav Hroch · 1968</div>
+    <div class="desc-card-text">Czech historian Hroch's comparative study of how small European nations developed national consciousness. Identifies three phases of national movements and the social groups that drove them. A key text in understanding Czech, Slovak, and broader Central European identity formation.</div>
+    <a href="#list-social-preconditions" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-asoiaf">
+    <div class="desc-card-title"><a href="#list-asoiaf" style="color:inherit;text-decoration:none;">A Song of Ice and Fire</a></div>
+    <div class="desc-card-meta">George R. R. Martin · 1996–</div>
+    <div class="desc-card-text">An epic fantasy saga where noble families fight for the Iron Throne while an ancient threat rises in the North. Martin subverts every fantasy trope: heroes die, villains have depth, and moral ambiguity reigns. Unfinished (the final books are still awaited), but the existing five novels are among the best fantasy ever written.</div>
+    <a href="#list-asoiaf" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-steve-jobs">
+    <div class="desc-card-title"><a href="#list-steve-jobs" style="color:inherit;text-decoration:none;">Steve Jobs</a></div>
+    <div class="desc-card-meta">Walter Isaacson · 2011</div>
+    <div class="desc-card-text">The authorized biography, based on over 40 interviews with Jobs and 100+ with family, friends, and colleagues. Reveals a brilliant, obsessive, often cruel man who transformed six industries: personal computers, animated movies, music, phones, tablets, and digital publishing. Doesn't shy away from his flaws.</div>
+    <a href="#list-steve-jobs" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-stranger">
+    <div class="desc-card-title"><a href="#list-stranger" style="color:inherit;text-decoration:none;">The Stranger</a></div>
+    <div class="desc-card-meta">Albert Camus · 1942</div>
+    <div class="desc-card-text">Meursault, a French Algerian, kills an Arab on a beach — for no real reason. At his trial, he's condemned not for the murder but for failing to cry at his mother's funeral. Camus's exploration of absurdism: life has no inherent meaning, and society punishes those who refuse to pretend otherwise. Short, cold, and unforgettable.</div>
+    <a href="#list-stranger" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-scientific-rev">
+    <div class="desc-card-title"><a href="#list-scientific-rev" style="color:inherit;text-decoration:none;">The Structure of Scientific Revolutions</a></div>
+    <div class="desc-card-meta">Thomas S. Kuhn · 1962</div>
+    <div class="desc-card-text">Kuhn coined the term 'paradigm shift.' He argues that science doesn't progress gradually but through revolutionary breaks — when enough anomalies accumulate, the old framework collapses and a new one replaces it. Changed how we think about scientific progress. Short and mind-expanding.</div>
+    <a href="#list-scientific-rev" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-superintelligence">
+    <div class="desc-card-title"><a href="#list-superintelligence" style="color:inherit;text-decoration:none;">Superintelligence</a></div>
+    <div class="desc-card-meta">Nick Bostrom · 2014</div>
+    <div class="desc-card-text">What happens when machines become smarter than humans? Bostrom systematically explores the paths to superintelligence and the existential risks it poses. Not sci-fi speculation — rigorous philosophical analysis that influenced how Elon Musk, Bill Gates, and major AI labs think about safety. Dense but essential reading in the age of AI.</div>
+    <a href="#list-superintelligence" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-svet-dopaminu">
+    <div class="desc-card-title"><a href="#list-svet-dopaminu" style="color:inherit;text-decoration:none;">Svět levného dopaminu</a></div>
+    <div class="desc-card-meta">Kryštof Jarmar & Vojta Hlaváček · 2024</div>
+    <div class="desc-card-text">From the creators of the Brain We Are podcast. Explores how cheap dopamine — from social media, notifications, endless scrolling — hijacks our motivation system and erodes our ability to focus and find meaning. Offers a framework for reclaiming attention and building a healthier relationship with technology and pleasure.</div>
+    <a href="#list-svet-dopaminu" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-tax-free">
+    <div class="desc-card-title"><a href="#list-tax-free" style="color:inherit;text-decoration:none;">Tax-Free Wealth</a></div>
+    <div class="desc-card-meta">Tom Wheelwright · 2012</div>
+    <div class="desc-card-text">Wheelwright, who is Robert Kiyosaki's CPA, explains how the tax code is designed to incentivize certain behaviors — and how you can legally reduce your tax burden by aligning with those incentives. Covers real estate, business structures, and investment strategies from a tax perspective. U.S.-focused but the principles translate.</div>
+    <a href="#list-tax-free" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-traction">
+    <div class="desc-card-title"><a href="#list-traction" style="color:inherit;text-decoration:none;">Traction</a></div>
+    <div class="desc-card-meta">Gino Wickman · 2014</div>
+    <div class="desc-card-text">Wickman's Entrepreneurial Operating System (EOS) provides a framework for running a business: vision, people, data, issues, process, and traction. Each chapter gives practical tools for team alignment, meeting structure, and accountability. Used by tens of thousands of companies. Especially valuable for businesses with 10–250 employees.</div>
+    <a href="#list-traction" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-traffic">
+    <div class="desc-card-title"><a href="#list-traffic" style="color:inherit;text-decoration:none;">Traffic Secrets</a></div>
+    <div class="desc-card-meta">Russell Brunson · 2020</div>
+    <div class="desc-card-text">The companion to Dotcom Secrets. While Dotcom teaches funnels, Traffic Secrets teaches how to drive people into those funnels — through content, ads, partnerships, and platform algorithms. Covers both paid and organic strategies across all major platforms. Tactical and specific.</div>
+    <a href="#list-traffic" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-kafka">
+    <div class="desc-card-title"><a href="#list-kafka" style="color:inherit;text-decoration:none;">The Trial / The Metamorphosis</a></div>
+    <div class="desc-card-meta">Franz Kafka · 1915/1925</div>
+    <div class="desc-card-text">In The Metamorphosis, Gregor Samsa wakes up as a giant insect. In The Trial, Josef K. is arrested and prosecuted by an inaccessible court for an unspecified crime. Kafka, a Prague native writing in German, created a world of bureaucratic absurdity and existential dread so distinctive that 'Kafkaesque' became a word.</div>
+    <a href="#list-kafka" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-war-newts">
+    <div class="desc-card-title"><a href="#list-war-newts" style="color:inherit;text-decoration:none;">War with the Newts</a></div>
+    <div class="desc-card-meta">Karel Čapek · 1936</div>
+    <div class="desc-card-text">Humanity discovers intelligent salamanders and exploits them for labor and profit. The newts learn, organize, and eventually threaten human civilization. A brilliant satire of fascism, colonialism, capitalism, and humanity's talent for self-destruction. Written three years before WWII, it reads as prophecy.</div>
+    <a href="#list-war-newts" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-cashflow">
+    <div class="desc-card-title"><a href="#list-cashflow" style="color:inherit;text-decoration:none;">What Every Real Estate Investor Needs to Know About Cash Flow</a></div>
+    <div class="desc-card-meta">Frank Gallinelli · 2004</div>
+    <div class="desc-card-text">A technical guide to analyzing real estate deals using 37 key financial metrics: cap rate, cash-on-cash return, internal rate of return, and more. Not a motivational book — it's a calculator with explanations. Essential if you're serious about real estate investing, skipable if you're not.</div>
+    <a href="#list-cashflow" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-why-sleep">
+    <div class="desc-card-title"><a href="#list-why-sleep" style="color:inherit;text-decoration:none;">Why We Sleep</a></div>
+    <div class="desc-card-meta">Matthew Walker · 2017</div>
+    <div class="desc-card-text">Neuroscientist Walker makes a terrifying case for why sleep is the most important thing you can do for your health. Sleep deprivation impairs memory, creativity, immune function, and emotional regulation. After reading this, you'll never pull an all-nighter again. Some specific claims have been disputed, but the core message is solid.</div>
+    <a href="#list-why-sleep" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-winners-losers">
+    <div class="desc-card-title"><a href="#list-winners-losers" style="color:inherit;text-decoration:none;">Winners, Losers & Microsoft</a></div>
+    <div class="desc-card-meta">Liebowitz & Margolis · 1999</div>
+    <div class="desc-card-text">An economic analysis of whether Microsoft's dominance was due to monopolistic practices or simply superior strategy and network effects. Challenges the conventional narrative of the DOJ antitrust case. Niche but interesting if you care about tech economics and market competition.</div>
+    <a href="#list-winners-losers" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-witcher">
+    <div class="desc-card-title"><a href="#list-witcher" style="color:inherit;text-decoration:none;">The Witcher Saga</a></div>
+    <div class="desc-card-meta">Andrzej Sapkowski · 1993–2013</div>
+    <div class="desc-card-text">Geralt of Rivia is a monster hunter in a morally grey world inspired by Slavic mythology. Sapkowski deconstructs fairy tales — familiar stories are retold with brutal realism. The short stories are some of the best fantasy writing in any language. The basis for the games and Netflix series, but the books came first.</div>
+    <a href="#list-witcher" class="desc-back">↑ back to list</a>
+  </div>
+
+  <div class="desc-card" id="desc-world-order">
+    <div class="desc-card-title"><a href="#list-world-order" style="color:inherit;text-decoration:none;">World Order</a></div>
+    <div class="desc-card-meta">Henry Kissinger · 2014</div>
+    <div class="desc-card-text">Kissinger examines how different civilizations have defined 'world order' and why they clash. Covers the Westphalian system, Chinese imperial order, Islamic civilization, and American idealism. Written by a controversial but undeniably influential figure in global diplomacy. Essential for understanding geopolitics.</div>
+    <a href="#list-world-order" class="desc-back">↑ back to list</a>
+  </div>
+</div>
+
+<div class="footer">
+  105 books &amp; series across 13 categories
+</div>
+
+</body>
+</html>
